@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>Forca Química</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+<header class="topbar"><div class="brand"><span class="brand-mark">Q</span> FORCA <b>QUÍMICA</b></div><span class="top-tag">DESAFIO DO CONHECIMENTO</span></header>
+
+<section id="setupScreen" class="screen setup-screen">
+  <div class="hero">
+    <div class="elements"><span class="element">H<small>1</small></span><span class="element gold">O<small>8</small></span><span class="element purple">Na<small>11</small></span></div>
+    <p class="eyebrow">APRENDA • DESCUBRA • PONTUE</p>
+    <h1>FORCA <em>QUÍMICA</em></h1>
+    <p class="hero-copy">Mostre o que você sabe sobre elementos, átomos, ligações e a Química do cotidiano.</p>
+  </div>
+  <div class="panel setup-panel">
+    <h2>Quem vai jogar?</h2><p class="muted">Dois jogadores, um computador e 20 palavras para descobrir.</p>
+    <div class="player-fields">
+      <label>JOGADOR 1<input id="name1" maxlength="18" placeholder="Nome do jogador 1"></label>
+      <label>JOGADOR 2<input id="name2" maxlength="18" placeholder="Nome do jogador 2"></label>
+    </div>
+    <div class="rules"><div><b>10</b><span>palavras por jogador</span></div><div><b>10</b><span>pontos por palavra</span></div><div><b>6</b><span>erros permitidos</span></div></div>
+    <button id="startBtn" class="primary">COMEÇAR DESAFIO <span>→</span></button>
+  </div>
+  <p class="footer-note">A QUÍMICA ESTÁ EM TUDO AO NOSSO REDOR.</p>
+</section>
+
+<section id="gameScreen" class="screen hidden">
+  <div class="scoreboard">
+    <article id="scoreCard1" class="score-card active"><small>JOGADOR 1</small><strong id="scoreName1">Jogador 1</strong><b id="score1">0 pts</b></article>
+    <div class="round"><small>PALAVRA</small><strong><span id="wordNumber">1</span>/10</strong></div>
+    <article id="scoreCard2" class="score-card"><small>JOGADOR 2</small><strong id="scoreName2">Jogador 2</strong><b id="score2">0 pts</b></article>
+  </div>
+  <div class="game-heading"><p id="turnLabel" class="eyebrow">VEZ DO JOGADOR 1</p><h2>É sua vez, <span id="currentName">Jogador 1</span>!</h2><p class="muted">Descubra a palavra antes de completar a estrutura.</p></div>
+  <div class="game-layout">
+    <section class="panel hangman-panel">
+      <div class="lab-label">⚗ LABORATÓRIO DE PALAVRAS</div>
+      <svg class="hangman" viewBox="0 0 220 230" aria-label="Desenho da forca">
+        <path class="gallows" d="M25 210 H195 M55 210 V20 H145 V45 M55 55 H80"/>
+        <circle id="head" class="part" cx="145" cy="67" r="21"/><path id="body" class="part" d="M145 88 V145"/>
+        <path id="armL" class="part" d="M145 102 L112 128"/><path id="armR" class="part" d="M145 102 L178 128"/>
+        <path id="legL" class="part" d="M145 145 L116 184"/><path id="legR" class="part" d="M145 145 L174 184"/>
+      </svg>
+      <div class="mistake-row"><span id="mistakesLabel">0 / 6 erros</span><div id="lives" class="lives"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </section>
+    <section class="panel puzzle-panel">
+      <div class="category-row"><small>CATEGORIA</small><span id="category" class="category-pill">ELEMENTOS QUÍMICOS</span></div>
+      <div id="wordSlots" class="word-slots"></div>
+      <div class="hint-box"><b>✦ DICA</b><p id="hint">A dica aparecerá aqui.</p></div>
+      <p class="keyboard-title">ESCOLHA UMA LETRA</p><div id="keyboard" class="keyboard"></div>
+      <div class="game-actions"><button id="hintBtn" class="secondary">✦ REVELAR UMA LETRA <small>(−2 pontos)</small></button><strong id="potentialPoints">VALENDO 10 PONTOS</strong></div>
+    </section>
+  </div>
+</section>
+
+<section id="feedbackScreen" class="screen hidden"><div class="panel message-panel">
+  <div id="feedbackIcon" class="feedback-icon">✓</div><p id="feedbackEyebrow" class="eyebrow">PALAVRA DESCOBERTA</p><h2 id="feedbackTitle">Muito bem!</h2>
+  <p id="feedbackText" class="feedback-text"></p><div id="feedbackScore" class="feedback-score">+10 PONTOS</div>
+  <button id="continueBtn" class="primary">PRÓXIMA PALAVRA →</button>
+</div></section>
+
+<section id="switchScreen" class="screen hidden"><div class="panel message-panel">
+  <div class="switch-symbol">⚗</div><p class="eyebrow">TROCA DE JOGADOR</p><h2 id="switchTitle">Troquem de lugar!</h2>
+  <p class="feedback-text">Agora é a vez de <strong id="nextPlayerName">Jogador 2</strong>. Prepare-se para o desafio!</p>
+  <button id="switchBtn" class="primary">COMEÇAR MINHA VEZ →</button>
+</div></section>
+
+<section id="resultScreen" class="screen hidden"><div class="panel message-panel">
+  <div class="trophy">🏆</div><p class="eyebrow">DESAFIO CONCLUÍDO</p><h2 id="winnerTitle">Temos um vencedor!</h2><p id="winnerText" class="muted"></p>
+  <div id="finalScores" class="final-scores"></div><button id="playAgainBtn" class="primary">JOGAR NOVAMENTE ↻</button><button id="resetBtn" class="text-btn">TROCAR OS JOGADORES</button>
+</div></section>
+<footer class="site-footer">FORCA QUÍMICA • UM JOGO PARA APRENDER BRINCANDO</footer>
+</main><script src="script.js"></script>
+</body></html>
